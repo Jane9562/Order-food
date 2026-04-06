@@ -1,0 +1,41 @@
+<view class="page">
+  <view class="card" style="margin-bottom: 20rpx;">
+    <view class="row-between">
+      <view>
+        <view class="section-title">分类管理</view>
+        <view class="section-subtitle">为菜单和菜品建立清晰分组</view>
+      </view>
+      <button class="btn-primary" bindtap="openCreate" size="mini">新增分类</button>
+    </view>
+  </view>
+
+  <view wx:if="{{showForm}}" class="card" style="margin-bottom: 20rpx;">
+    <view class="form-item">
+      <view class="form-label">分类名称</view>
+      <input class="input" data-field="name" value="{{form.name}}" bindinput="handleInput" placeholder="例如：甜品" />
+    </view>
+    <view class="form-item">
+      <view class="form-label">排序</view>
+      <input class="input" data-field="sort" value="{{form.sort}}" bindinput="handleInput" type="number" />
+    </view>
+    <view class="grid-2" style="margin-top: 20rpx;">
+      <button class="btn-secondary" bindtap="closeForm">取消</button>
+      <button class="btn-primary" bindtap="saveCategory">保存</button>
+    </view>
+  </view>
+
+  <block wx:for="{{categories}}" wx:key="id">
+    <view class="card" style="margin-bottom: 20rpx;">
+      <view class="row-between">
+        <view>
+          <view style="font-size: 30rpx; font-weight: 700;">{{item.name}}</view>
+          <view class="muted" style="margin-top: 8rpx;">排序：{{item.sort}}</view>
+        </view>
+        <view class="grid-2" style="width: 320rpx;">
+          <button class="btn-secondary" data-id="{{item.id}}" bindtap="openEdit">编辑</button>
+          <button class="btn-danger" data-id="{{item.id}}" bindtap="deleteCategory">删除</button>
+        </view>
+      </view>
+    </view>
+  </block>
+</view>

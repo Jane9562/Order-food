@@ -1,0 +1,55 @@
+<view class="page">
+  <view class="card" style="margin-bottom: 20rpx;">
+    <view class="row-between">
+      <view>
+        <view class="section-title">今日菜单</view>
+        <view class="section-subtitle">管理今日菜品、发布时间和分享状态</view>
+      </view>
+      <view class="tag {{menu.status === 'published' ? 'tag-success' : (menu.status === 'closed' ? 'tag-danger' : 'tag-warning')}}">
+        {{menu.status === 'published' ? '已发布' : (menu.status === 'closed' ? '已关闭' : '草稿')}}
+      </view>
+    </view>
+  </view>
+
+  <view class="card" style="margin-bottom: 20rpx;">
+    <view class="form-item">
+      <view class="form-label">菜单标题</view>
+      <input class="input" placeholder="请输入菜单标题" value="{{form.title}}" bindinput="handleTitleInput" />
+    </view>
+    <view class="form-item">
+      <view class="form-label">截止时间</view>
+      <picker mode="time" value="{{form.cutoffTime}}" bindchange="handleTimeChange">
+        <view class="picker">{{form.cutoffTime}}</view>
+      </picker>
+    </view>
+    <view class="form-item">
+      <view class="form-label">菜单菜品数</view>
+      <view class="picker">{{dishCount}} 道菜</view>
+    </view>
+    <button class="btn-primary" style="margin-top: 20rpx;" bindtap="saveSettings">保存设置</button>
+  </view>
+
+  <view class="card" style="margin-bottom: 20rpx;">
+    <view class="section-title" style="font-size: 30rpx;">快捷操作</view>
+    <view class="grid-2" style="margin-top: 20rpx;">
+      <button class="btn-secondary" bindtap="refreshMenu">按菜品库刷新</button>
+      <button class="btn-primary" bindtap="publishMenu">发布菜单</button>
+      <button class="btn-secondary" bindtap="goDishManage">去管理菜品</button>
+      <button class="btn-danger" bindtap="closeMenu">关闭菜单</button>
+    </view>
+    <button class="btn-secondary" style="margin-top: 20rpx;" open-type="share">分享到家庭群</button>
+    <button class="btn-secondary" style="margin-top: 16rpx;" bindtap="markShared">仅标记已发送</button>
+  </view>
+
+  <view class="card">
+    <view class="row-between">
+      <view class="section-title" style="font-size: 30rpx; margin: 0;">分享状态</view>
+      <view class="tag {{menu.shareState === 'shared' ? 'tag-success' : 'tag-warning'}}">
+        {{menu.shareState === 'shared' ? '已分享' : '待分享'}}
+      </view>
+    </view>
+    <view class="muted" style="margin-top: 18rpx;">
+      建议流程：每天先刷新菜单，再发布，最后一键分享到家庭群。
+    </view>
+  </view>
+</view>

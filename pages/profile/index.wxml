@@ -1,0 +1,30 @@
+<view class="page">
+  <view class="card" style="background: linear-gradient(135deg, #fff1e4, #fffaf3); margin-bottom: 20rpx;">
+    <view class="section-title">家庭成员切换</view>
+    <view class="section-subtitle">当前身份：{{currentUser.nickName}} · {{currentUser.role === 'admin' ? '管理员' : '家庭成员'}}</view>
+  </view>
+
+  <view class="card" style="margin-bottom: 20rpx;">
+    <block wx:for="{{users}}" wx:key="id">
+      <view class="row-between" style="padding: 14rpx 0; border-top: 1rpx solid #f1f2f6;">
+        <view>
+          <view>{{item.nickName}}</view>
+          <view class="muted" style="font-size: 24rpx; margin-top: 6rpx;">{{item.role === 'admin' ? '管理员' : '家庭成员'}}</view>
+        </view>
+        <button class="{{currentUser.id === item.id ? 'btn-primary' : 'btn-secondary'}}" data-id="{{item.id}}" bindtap="switchUser" size="mini">
+          {{currentUser.id === item.id ? '当前使用中' : '切换'}}
+        </button>
+      </view>
+    </block>
+  </view>
+
+  <view class="card">
+    <view class="section-title" style="font-size: 30rpx;">管理入口</view>
+    <view class="grid-2" style="margin-top: 20rpx;">
+      <button class="btn-secondary" data-url="/pages/daily-menu/index" bindtap="goPage">今日菜单</button>
+      <button class="btn-secondary" data-url="/pages/manage-dishes/index" bindtap="goPage">菜品管理</button>
+      <button class="btn-secondary" data-url="/pages/manage-categories/index" bindtap="goPage">分类管理</button>
+      <button class="btn-secondary" data-url="/pages/stats/index" bindtap="goPage">消费统计</button>
+    </view>
+  </view>
+</view>

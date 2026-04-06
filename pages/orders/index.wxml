@@ -1,0 +1,42 @@
+<view class="page">
+  <view class="card" style="margin-bottom: 20rpx;">
+    <view class="pill-switch">
+      <block wx:for="{{tabs}}" wx:key="key">
+        <view class="pill-item {{scope === item.key ? 'active' : ''}}" data-key="{{item.key}}" bindtap="switchScope">{{item.label}}</view>
+      </block>
+    </view>
+  </view>
+
+  <view wx:if="{{!orders.length}}" class="card empty">
+    <view>暂时还没有订单记录。</view>
+  </view>
+
+  <block wx:for="{{orders}}" wx:for-item="order" wx:key="id">
+    <view class="card" style="margin-bottom: 20rpx;">
+      <view class="row-between">
+        <view>
+          <view style="font-size: 30rpx; font-weight: 700;">{{order.userName}}</view>
+          <view class="muted" style="margin-top: 8rpx;">{{order.createdAt}}</view>
+        </view>
+        <view class="tag {{order.status === 'submitted' ? 'tag-success' : 'tag-danger'}}">
+          {{order.status === 'submitted' ? '已提交' : '已取消'}}
+        </view>
+      </view>
+
+      <view style="margin-top: 18rpx;">
+        <block wx:for="{{order.items}}" wx:for-item="orderItem" wx:key="dishId">
+          <view class="row-between" style="padding: 10rpx 0;">
+            <text>{{orderItem.dishName}} x{{orderItem.quantity}}</text>
+            <text>¥{{orderItem.subtotal}}</text>
+          </view>
+        </block>
+      </view>
+
+      <view class="row-between" style="margin-top: 18rpx; padding-top: 18rpx; border-top: 1rpx solid #f1f2f6;">
+        <view class="muted">订单号：{{order.orderNo}}</view>
+        <view class="price" style="font-size: 30rpx;">¥{{order.totalAmountLabel}}</view>
+      </view>
+      <view wx:if="{{order.remark}}" class="muted" style="margin-top: 12rpx;">备注：{{order.remark}}</view>
+    </view>
+  </block>
+</view>

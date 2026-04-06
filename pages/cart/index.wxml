@@ -1,0 +1,49 @@
+<view class="page">
+  <view class="card" style="margin-bottom: 20rpx;">
+    <view class="section-title">确认订单</view>
+    <view class="section-subtitle">当前提交人：{{currentUser.nickName}}</view>
+  </view>
+
+  <view wx:if="{{!cartItems.length}}" class="card empty">
+    <view>购物车还是空的。</view>
+    <view style="margin-top: 16rpx;">先回去挑几道想吃的菜吧。</view>
+  </view>
+
+  <block wx:if="{{cartItems.length}}">
+    <view class="card" style="margin-bottom: 20rpx;">
+      <block wx:for="{{cartItems}}" wx:key="dishId">
+        <view class="row-between" style="padding: 18rpx 0; border-top: 1rpx solid #f1f2f6;">
+          <view style="flex: 1;">
+            <view style="font-weight: 600;">{{item.name}}</view>
+            <view class="muted" style="font-size: 24rpx; margin-top: 8rpx;">¥{{item.priceLabel}} / 份</view>
+          </view>
+
+          <view class="row" style="margin-right: 18rpx;">
+            <button class="btn-secondary" data-id="{{item.dishId}}" data-delta="-1" bindtap="handleStep" size="mini" style="width: 64rpx; height: 64rpx; line-height: 64rpx; padding: 0;">-</button>
+            <view style="width: 60rpx; text-align: center;">{{item.quantity}}</view>
+            <button class="btn-primary" data-id="{{item.dishId}}" data-delta="1" bindtap="handleStep" size="mini" style="width: 64rpx; height: 64rpx; line-height: 64rpx; padding: 0;">+</button>
+          </view>
+
+          <view class="price" style="font-size: 28rpx;">¥{{item.subtotal}}</view>
+        </view>
+      </block>
+    </view>
+
+    <view class="card" style="margin-bottom: 20rpx;">
+      <view class="form-item">
+        <view class="form-label">备注</view>
+        <textarea class="textarea" placeholder="例如：少辣、米饭加一份" value="{{remark}}" bindinput="handleRemarkInput"></textarea>
+      </view>
+    </view>
+
+    <view class="sticky-action">
+      <view class="card row-between">
+        <view>
+          <view>共 {{totalCount}} 份</view>
+          <view class="price" style="margin-top: 8rpx;">¥{{totalAmount}}</view>
+        </view>
+        <button class="btn-primary" bindtap="handleSubmit" style="width: 240rpx;">提交订单</button>
+      </view>
+    </view>
+  </block>
+</view>

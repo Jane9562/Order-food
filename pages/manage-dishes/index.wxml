@@ -1,0 +1,67 @@
+<view class="page">
+  <view class="card" style="margin-bottom: 20rpx;">
+    <view class="row-between">
+      <view>
+        <view class="section-title">菜品管理</view>
+        <view class="section-subtitle">维护家庭常用菜品和价格</view>
+      </view>
+      <button class="btn-primary" bindtap="openCreate" size="mini">新增菜品</button>
+    </view>
+  </view>
+
+  <view wx:if="{{showForm}}" class="card" style="margin-bottom: 20rpx;">
+    <view class="row-between" style="margin-bottom: 20rpx;">
+      <view class="section-title" style="font-size: 30rpx; margin: 0;">{{formTitle}}</view>
+      <button class="btn-secondary" bindtap="closeForm" size="mini">收起</button>
+    </view>
+
+    <view class="form-item">
+      <view class="form-label">菜品名称</view>
+      <input class="input" data-field="name" value="{{form.name}}" bindinput="handleInput" placeholder="例如：清蒸鲈鱼" />
+    </view>
+    <view class="form-item">
+      <view class="form-label">价格</view>
+      <input class="input" data-field="price" value="{{form.price}}" bindinput="handleInput" placeholder="例如：28" type="digit" />
+    </view>
+    <view class="form-item">
+      <view class="form-label">分类</view>
+      <picker range="{{categories}}" range-key="name" value="{{categoryIndex}}" bindchange="handleCategoryChange">
+        <view class="picker">{{categories[categoryIndex] ? categories[categoryIndex].name : '请选择分类'}}</view>
+      </picker>
+    </view>
+    <view class="form-item">
+      <view class="form-label">描述</view>
+      <textarea class="textarea" data-field="description" value="{{form.description}}" bindinput="handleInput" placeholder="填写一句菜品介绍"></textarea>
+    </view>
+    <view class="form-item">
+      <view class="row-between">
+        <view class="form-label" style="margin: 0;">是否启用</view>
+        <switch checked="{{form.status === 'on'}}" color="#d7672a" bindchange="handleStatusChange" />
+      </view>
+    </view>
+    <button class="btn-primary" style="margin-top: 20rpx;" bindtap="saveDish">保存菜品</button>
+  </view>
+
+  <block wx:for="{{dishes}}" wx:key="id">
+    <view class="card" style="margin-bottom: 20rpx;">
+      <view class="row-between">
+        <view>
+          <view style="font-size: 30rpx; font-weight: 700;">{{item.name}}</view>
+          <view class="muted" style="margin-top: 8rpx;">{{item.categoryName}}</view>
+        </view>
+        <view class="tag {{item.status === 'on' ? 'tag-success' : 'tag-warning'}}">
+          {{item.status === 'on' ? '启用中' : '已停用'}}
+        </view>
+      </view>
+
+      <view class="price" style="margin-top: 16rpx;">¥{{item.priceLabel}}</view>
+      <view wx:if="{{item.description}}" class="muted" style="margin-top: 10rpx;">{{item.description}}</view>
+
+      <view class="grid-3" style="margin-top: 20rpx;">
+        <button class="btn-secondary" data-id="{{item.id}}" bindtap="openEdit">编辑</button>
+        <button class="btn-secondary" data-id="{{item.id}}" bindtap="toggleStatus">{{item.status === 'on' ? '停用' : '启用'}}</button>
+        <button class="btn-danger" data-id="{{item.id}}" bindtap="deleteDish">删除</button>
+      </view>
+    </view>
+  </block>
+</view>
